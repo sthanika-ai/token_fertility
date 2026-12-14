@@ -46,6 +46,12 @@ python flores_fertility.py --models claude-opus-4-8   --cache-dir cache_live_opu
 python flores_fertility.py --models gemini-3.6-flash  --cache-dir cache_live_gemini36 --out flores_results_gemini36
 ```
 
+After a live-API run finishes, rebuild the summary to include the new results:
+
+```bash
+python flores_merge_report.py --out flores_summary
+```
+
 Notes:
 
 - **Credentials.** Gated tokenizers (Llama 3.1 8B, Gemma 2 9B, Gemma 3 4B) need `HF_TOKEN` with the model licenses accepted. Live-API models need `GEMINI_API_KEY` ([free](https://aistudio.google.com/apikey)) and/or `ANTHROPIC_API_KEY`. All other models need no auth.
